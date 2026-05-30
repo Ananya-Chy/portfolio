@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananya Choudhury - Content Operations & Editorial Leadership</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1E3D;
+    --navy-mid: #1A3560;
+    --navy-light: #2E5490;
+    --gold: #C4952A;
+    --gold-light: #E8B84B;
+    --gold-pale: #FBF3E0;
+    --white: #FFFFFF;
+    --off-white: #F7F6F2;
+    --gray-100: #F0EEE8;
+    --gray-200: #DDD9CE;
+    --gray-400: #9A9589;
+    --gray-600: #5C5852;
+    --gray-800: #2E2C27;
+    --text: #1A1714;
+    --text-muted: #6B6760;
+    --divider: rgba(11,30,61,0.12);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,30,61,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 48px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--white); font-size: 18px; font-weight: 600;
+    letter-spacing: 0.02em; text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(196,149,42,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px; background: rgba(196,149,42,0.3);
+  }
+  .hero-grid {
+    max-width: 1160px; margin: 0 auto; padding: 0 48px;
+    display: grid; grid-template-columns: 1fr 380px; gap: 80px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  }
+  .hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+  .hero-eyebrow span {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700; color: var(--white);
+    line-height: 1.1; margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero-sub {
+    font-size: 17px; color: rgba(255,255,255,0.65);
+    max-width: 520px; line-height: 1.7; margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+  .hero-tag {
+    border: 1px solid rgba(196,149,42,0.4);
+    color: rgba(255,255,255,0.75); padding: 6px 16px;
+    border-radius: 2px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .hero-cta { display: flex; gap: 16px; align-items: center; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 14px 32px; border-radius: 2px; font-weight: 600;
+    font-size: 14px; text-decoration: none; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8);
+    padding: 14px 32px; border-radius: 2px; font-weight: 500;
+    font-size: 14px; text-decoration: none; letter-spacing: 0.04em;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(196,149,42,0.25);
+    border-radius: 4px; padding: 40px 32px;
+  }
+  .hero-years {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px; font-weight: 700;
+    color: var(--gold); line-height: 1; margin-bottom: 4px;
+  }
+  .hero-years-label {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 32px; font-weight: 500;
+  }
+  .hero-stat { border-top: 1px solid rgba(255,255,255,0.1); padding: 16px 0; }
+  .hero-stat:last-child { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .hero-stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px; color: var(--white); font-weight: 500;
+  }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+  /* SECTION SHELL */
+  .section { padding: 100px 0; }
+  .section-alt { background: var(--off-white); }
+  .section-dark { background: var(--navy); }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 48px; }
+  .section-label {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .section-label-line { width: 32px; height: 2px; background: var(--gold); }
+  .section-label span {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+    color: var(--navy); line-height: 1.15; margin-bottom: 16px;
+  }
+  .section-title-light { color: var(--white); }
+  .section-sub {
+    font-size: 16px; color: var(--text-muted);
+    max-width: 580px; line-height: 1.7; margin-bottom: 56px;
+  }
+  .section-sub-light { color: rgba(255,255,255,0.6); }
+  #about { padding-bottom: 0; }
+  #about .section-sub { margin-bottom: 0; }
+
+  /* IMPACT METRICS */
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    background: var(--divider); border: 1px solid var(--divider);
+    margin-bottom: 64px;
+  }
+  .metric-box {
+    background: var(--white); padding: 40px 32px;
+    position: relative;
+  }
+  .metric-box::after {
+    content: '';
+    position: absolute; bottom: 0; left: 32px; right: 32px;
+    height: 3px; background: var(--gold); opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .metric-box:hover::after { opacity: 1; }
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700;
+    color: var(--navy); line-height: 1; margin-bottom: 6px;
+  }
+  .metric-num sup { font-size: 24px; vertical-align: super; }
+  .metric-unit {
+    font-size: 13px; color: var(--gold); font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .metric-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 0; border-top: 1px solid var(--divider);
+    padding: 48px 0;
+  }
+  .exp-item:last-child { border-bottom: 1px solid var(--divider); }
+  .exp-meta { padding-right: 48px; }
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--gold); font-weight: 500;
+    letter-spacing: 0.04em; margin-bottom: 8px;
+  }
+  .exp-company {
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    margin-bottom: 4px; letter-spacing: 0.02em;
+  }
+  .exp-location { font-size: 12px; color: var(--text-muted); }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600; color: var(--navy);
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .exp-summary {
+    font-size: 15px; color: var(--text-muted); line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .exp-achievements { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .exp-achievements li {
+    display: grid;
+    grid-template-columns: 10px 1fr;
+    gap: 14px;
+    align-items: start;
+    font-size: 14px; line-height: 1.65; color: var(--gray-800);
+  }
+  .exp-bullet {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0; margin-top: 8px;
+    justify-self: center;
+  }
+  .exp-achievements span { display: block; }
+  .exp-achievements span strong { color: var(--navy); font-weight: 600; }
+  .exp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .exp-tag {
+    background: var(--gray-100); color: var(--gray-600);
+    padding: 4px 12px; border-radius: 2px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+  }
+
+  /* CASE STUDIES */
+  .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .case-card {
+    background: var(--white);
+    border: 1px solid var(--divider);
+    border-radius: 4px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(11,30,61,0.1);
+  }
+  .case-card-header {
+    background: var(--navy); padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .case-card-header::before {
+    content: '';
+    position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(196,149,42,0.2); border-radius: 50%;
+  }
+  .case-badge {
+    display: inline-block;
+    background: rgba(196,149,42,0.2); color: var(--gold-light);
+    padding: 4px 12px; border-radius: 2px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .case-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--white);
+    line-height: 1.3;
+  }
+  .case-card-body { padding: 32px; }
+  .case-problem-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .case-problem {
+    font-size: 14px; color: var(--text-muted); line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .case-outcome-row {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--divider); margin-bottom: 24px;
+  }
+  .case-outcome-box { background: var(--off-white); padding: 16px; }
+  .case-outcome-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 22px; color: var(--navy); font-weight: 500;
+  }
+  .case-outcome-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .case-approach { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .case-approach strong { color: var(--navy); }
+
+  /* WORK SAMPLES */
+  .sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sample-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(196,149,42,0.2);
+    border-radius: 4px; padding: 32px 28px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    position: relative;
+  }
+  .sample-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(196,149,42,0.5);
+  }
+  .sample-icon {
+    width: 44px; height: 44px;
+    background: rgba(196,149,42,0.15); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .sample-icon svg { width: 22px; height: 22px; stroke: var(--gold-light); }
+  .sample-type {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+  }
+  .sample-title {
+    font-size: 16px; font-weight: 600; color: var(--white);
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .sample-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 16px; }
+  .sample-read {
+    font-size: 12px; color: var(--gold); font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .sample-read svg { width: 14px; height: 14px; stroke: var(--gold); transition: transform 0.2s; }
+  .sample-card:hover .sample-read svg { transform: translateX(3px); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(5,12,26,0.85); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 32px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: var(--white); border-radius: 4px;
+    max-width: 760px; width: 100%; max-height: 85vh;
+    overflow-y: auto; position: relative;
+  }
+  .modal-header {
+    background: var(--navy); padding: 32px 40px;
+    position: sticky; top: 0; z-index: 2;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+  }
+  .modal-badge {
+    display: inline-block;
+    background: rgba(196,149,42,0.2); color: var(--gold-light);
+    padding: 4px 12px; border-radius: 2px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600; color: var(--white); line-height: 1.3;
+  }
+  .modal-close {
+    background: rgba(255,255,255,0.1); border: none;
+    color: var(--white); width: 36px; height: 36px;
+    border-radius: 2px; cursor: pointer; flex-shrink: 0;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.2); }
+  .modal-body { padding: 40px; }
+  .modal-section { margin-bottom: 28px; }
+  .modal-section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+  }
+  .modal-text { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+  .modal-text p { margin-bottom: 12px; }
+  .modal-text ul { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .modal-text ul li {
+    display: grid; grid-template-columns: 10px 1fr; gap: 12px; align-items: start;
+  }
+  .modal-text ul li::before {
+    content: ''; display: block; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--gold); margin-top: 8px;
+  }
+  .modal-note {
+    background: var(--off-white); border-left: 3px solid var(--gold);
+    padding: 16px 20px; font-size: 13px; color: var(--text-muted);
+    line-height: 1.6; margin-top: 24px; border-radius: 0 2px 2px 0;
+  }
+
+  /* COMPETENCIES - FIXED */
+  .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .comp-card {
+    padding: 32px; border: 1px solid var(--divider); border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .comp-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+  }
+  .comp-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--gold); font-weight: 500;
+    letter-spacing: 0.1em; margin-bottom: 10px;
+    display: block;
+  }
+  .comp-title {
+    font-size: 15px; font-weight: 600; color: var(--navy);
+    margin-bottom: 16px; line-height: 1.35;
+  }
+  .comp-items { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .comp-items li {
+    font-size: 13px; color: var(--text-muted);
+    display: grid; grid-template-columns: 14px 1fr; gap: 6px; align-items: start;
+  }
+  .comp-items li::before {
+    content: '';
+    display: block; width: 4px; height: 4px;
+    border-radius: 50%; background: var(--gold); margin-top: 7px;
+  }
+
+  /* AWARDS */
+  .awards-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .award-card {
+    background: var(--white); border: 1px solid var(--divider);
+    border-radius: 4px; padding: 28px 24px; text-align: center;
+  }
+  .award-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .award-icon svg { width: 24px; height: 24px; stroke: var(--gold); }
+  .award-name { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .award-org { font-size: 12px; color: var(--text-muted); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-item-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid rgba(196,149,42,0.3); border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .contact-item-icon svg { width: 18px; height: 18px; stroke: var(--gold); }
+  .contact-item-label { font-size: 11px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .contact-item-value { font-size: 15px; color: rgba(255,255,255,0.85); }
+  .contact-item-value a { color: rgba(255,255,255,0.85); text-decoration: none; }
+  .contact-item-value a:hover { color: var(--gold-light); }
+  .availability-box {
+    background: rgba(196,149,42,0.1); border: 1px solid rgba(196,149,42,0.3);
+    border-radius: 4px; padding: 32px;
+  }
+  .avail-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #4CAF50; display: inline-block; margin-right: 8px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .avail-status { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 24px; display: flex; align-items: center; }
+  .avail-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; color: var(--white); font-weight: 600;
+    line-height: 1.2; margin-bottom: 16px;
+  }
+  .avail-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 28px; }
+
+  /* FOOTER */
+  footer {
+    background: #060F1E; padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand { font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.4); font-size: 14px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .gold-divider { height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+
+  /* ANIMATE */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-meta { padding-right: 0; margin-bottom: 16px; }
+    .case-grid, .comp-grid { grid-template-columns: 1fr; }
+    .sample-grid { grid-template-columns: 1fr 1fr; }
+    .awards-row { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .container { padding: 0 24px; }
+    .modal-body { padding: 24px; }
+    .modal-header { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">Ananya Choudhury</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#casestudies">Case Studies</a></li>
+    <li><a href="#work">Work Samples</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span>Content Operations · Editorial Leadership · Stakeholder Management · Process Improvement</span>
+      </div>
+      <h1>Delivering operational excellence through <em>content, process, and people</em></h1>
+      <p class="hero-sub">8+ years building and running content operations at scale - from cybersecurity intelligence to e-commerce - with a track record of automating workflows, leading teams, and delivering measurable efficiency gains.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Content Operations</span>
+        <span class="hero-tag">Editorial Leadership</span>
+        <span class="hero-tag">Workflow Automation</span>
+        <span class="hero-tag">Team Mentoring</span>
+        <span class="hero-tag">Stakeholder Management</span>
+        <span class="hero-tag">SLA Delivery</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#casestudies" class="btn-primary">View Case Studies</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-years">8<span style="font-size:36px;color:rgba(196,149,42,0.6)">+</span></div>
+      <div class="hero-years-label">Years of Experience</div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50-60 hrs</div>
+        <div class="hero-stat-label">saved monthly via report consolidation</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">250+ hrs</div>
+        <div class="hero-stat-label">saved annually through RPA automation</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">800+</div>
+        <div class="hero-stat-label">product descriptions per day at peak</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">4x awards</div>
+        <div class="hero-stat-label">across ZeroFox and Saks Off 5th</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-divider"></div>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>About Me</span>
+    </div>
+    <h2 class="section-title">Building scalable operations that deliver results</h2>
+    <p class="section-sub">
+      With 8+ years of experience across cybersecurity intelligence, e-commerce, technology, and media, I have built and led content operations that deliver quality, scale, and measurable business impact. My expertise spans stakeholder management, process improvement, workflow automation, editorial leadership, and team development. Throughout my career, I have focused on transforming complex workflows into efficient, scalable systems that improve delivery, strengthen quality, and drive measurable results.
+    </p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section" id="impact">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Quantified Impact</span>
+    </div>
+    <h2 class="section-title">Results that speak<br>in numbers</h2>
+    <p class="section-sub">Every initiative tied to a measurable outcome. Good content operations is not about volume - it is about value delivered.</p>
+    <div class="metrics-grid fade-in">
+      <div class="metric-box">
+        <div class="metric-num">50-60</div>
+        <div class="metric-unit">Hours / Month Saved</div>
+        <div class="metric-desc">Consolidated two daily intelligence reports into one unified brief at ZeroFox, eliminating redundant workflows and improving delivery speed.</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">250<sup>+</sup></div>
+        <div class="metric-unit">Hours / Year Saved</div>
+        <div class="metric-desc">Partnered with the RPA team at Saks Off 5th to automate item download and prioritisation workflows, reducing a 2-hour daily task to under 30 minutes.</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">2<sup>%</sup></div>
+        <div class="metric-unit">Add-to-Cart Lift</div>
+        <div class="metric-desc">Led a product copy optimisation initiative at Saks Off 5th that contributed directly to a measurable increase in add-to-cart rate on the Page Enrichment Project.</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-num">10</div>
+        <div class="metric-unit">Writers Led Daily</div>
+        <div class="metric-desc">Managed a team producing 650-800 product descriptions daily and 800+ during peak seasons with consistent quality and brand voice alignment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Professional Experience</span>
+    </div>
+    <h2 class="section-title">8 years, 3 industries,<br>one constant: operational excellence</h2>
+    <p class="section-sub">From cybersecurity intelligence to luxury e-commerce, I have built and led content operations that scale without sacrificing quality.</p>
+
+    <div class="exp-list">
+
+      <!-- ZeroFox -->
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Jan 2024 - Nov 2025</div>
+          <div class="exp-company">ZeroFox</div>
+          <div class="exp-location">Bangalore</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Technical Writer &amp; Intelligence Analyst</div>
+          <p class="exp-summary">Owned the full editorial pipeline for a cybersecurity intelligence firm - managing high-stakes daily briefs, flash reports, and client-facing intelligence assessments, while leading process transformation initiatives that saved the team hundreds of hours.</p>
+          <ul class="exp-achievements">
+            <li><span class="exp-bullet"></span><span>Consolidated the <em>Cyber Intelligence Daily Brief</em> and <em>Physical Security Intelligence Daily Brief</em> into a single unified report, saving <strong>50-60 hours per month</strong> in manual effort and improving delivery speed.</span></li>
+            <li><span class="exp-bullet"></span><span>Owned end-to-end editorial standards for high-stakes intelligence content including daily briefs, flash reports, election security reports, and POI/ETA briefs, ensuring accuracy and strategic alignment across all deliverables.</span></li>
+            <li><span class="exp-bullet"></span><span>Managed <strong>4-5 major client content projects simultaneously</strong>, acting as the primary stakeholder liaison and coordinating internal teams for timely, high-quality outputs.</span></li>
+            <li><span class="exp-bullet"></span><span>Conceptualised and co-drove an <strong>automation framework</strong> in partnership with the tech team for real-time cyberattack detection, enabling faster threat communication to clients and reducing manual monitoring effort.</span></li>
+            <li><span class="exp-bullet"></span><span>Mentored cross-functional team members in research, writing, and analytical skills, driving measurable improvement in team output quality and professional growth.</span></li>
+            <li><span class="exp-bullet"></span><span>Initiated and launched an <strong>internal company magazine</strong> distributed across global branches, managing the full content lifecycle from ideation to publication.</span></li>
+            <li><span class="exp-bullet"></span><span>Monitored social, open-source, and dark web channels to identify emerging threats and translate findings into actionable, client-ready intelligence content.</span></li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Intelligence Writing</span>
+            <span class="exp-tag">Editorial QA</span>
+            <span class="exp-tag">Stakeholder Management</span>
+            <span class="exp-tag">Process Automation</span>
+            <span class="exp-tag">SLA Management</span>
+            <span class="exp-tag">Team Mentoring</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saks Off 5th -->
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2021 - Dec 2023</div>
+          <div class="exp-company">Saks Off 5th</div>
+          <div class="exp-location">Bangalore (Digital Ops)</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Senior Product Copywriter &amp; Team Lead</div>
+          <p class="exp-summary">Led a high-volume editorial team at a premium US fashion e-commerce brand, driving the full Digital Operations Copy process transition to India while maintaining brand voice and measurable quality outcomes.</p>
+          <ul class="exp-achievements">
+            <li><span class="exp-bullet"></span><span>Led and mentored a <strong>team of 10 writers</strong>, maintaining daily output of 650-800 product descriptions and scaling to 800+ during peak seasons without compromising brand standards.</span></li>
+            <li><span class="exp-bullet"></span><span>Drove the <strong>Digital Operations Copy process transition to India</strong>, owning stakeholder communication, workflow design, team onboarding, and process alignment end-to-end.</span></li>
+            <li><span class="exp-bullet"></span><span>Managed cross-functional collaboration across a <strong>33-member ecosystem</strong> spanning image, item setup, and sample teams to ensure seamless content production and on-time delivery.</span></li>
+            <li><span class="exp-bullet"></span><span>Championed a product copy optimisation initiative that contributed to a <strong>2% increase in add-to-cart rate</strong> on the Page Enrichment Project, recognised with the Quarterly Team Award.</span></li>
+            <li><span class="exp-bullet"></span><span>Designed a structured vendor information template that <strong>cut rework cycles of 1-7 days per item</strong>, significantly accelerating time-to-live for product content.</span></li>
+            <li><span class="exp-bullet"></span><span>Partnered with the RPA team to automate the daily item download and prioritisation workflow, <strong>reducing a 1.5-2 hour manual process to under 30 minutes</strong> and saving 250+ hours annually.</span></li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Team Leadership</span>
+            <span class="exp-tag">Brand Voice</span>
+            <span class="exp-tag">Workflow Design</span>
+            <span class="exp-tag">Cross-Functional Ops</span>
+            <span class="exp-tag">SEO Copywriting</span>
+            <span class="exp-tag">Content Audits</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Myntra -->
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Oct 2018 - Apr 2021</div>
+          <div class="exp-company">Myntra</div>
+          <div class="exp-location">Bangalore</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Content Editor &amp; Quality Auditor</div>
+          <p class="exp-summary">Built quality control systems and drove content consistency at one of India's largest fashion platforms, maintaining high editorial standards across a large content team.</p>
+          <ul class="exp-achievements">
+            <li><span class="exp-bullet"></span><span>Wrote and quality-checked 60-70 product descriptions daily, scaling to 100+ during sale and peak seasons, maintaining clarity, accuracy, and brand-aligned messaging across all product categories.</span></li>
+            <li><span class="exp-bullet"></span><span>Conducted structured content audits, identifying recurring errors and driving improvements in editorial standards across the team.</span></li>
+            <li><span class="exp-bullet"></span><span>Tracked team KPIs including daily content output and error rates, using performance data to identify gaps and drive quality improvements.</span></li>
+            <li><span class="exp-bullet"></span><span>Applied SEO best practices during content writing, improving keyword alignment and discoverability across product listings.</span></li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">Quality Assurance</span>
+            <span class="exp-tag">KPI Tracking</span>
+            <span class="exp-tag">Editorial Standards</span>
+            <span class="exp-tag">SEO Writing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Samsung R&D -->
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Oct 2017 - Jun 2018</div>
+          <div class="exp-company">Samsung R&amp;D</div>
+          <div class="exp-location">Bangalore</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Data Annotator (Team Lead)</div>
+          <p class="exp-summary">Stepped up to lead a team of 8 annotators following a leadership transition, overseeing annotation projects and the verification of human-machine interaction flows with linguistic precision.</p>
+          <ul class="exp-achievements">
+            <li><span class="exp-bullet"></span><span>Led a team of 8 during a critical continuity period, maintaining quality outputs across all deliverables without disruption to delivery timelines.</span></li>
+            <li><span class="exp-bullet"></span><span>Verified human-machine interaction flows with linguistic precision, ensuring accuracy of NLP training data for AI product development.</span></li>
+          </ul>
+          <div class="exp-tags">
+            <span class="exp-tag">NLP Annotation</span>
+            <span class="exp-tag">Team Leadership</span>
+            <span class="exp-tag">Quality Control</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="casestudies">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Case Studies</span>
+    </div>
+    <h2 class="section-title">The work behind<br>the numbers</h2>
+    <p class="section-sub">How I approach problems, build solutions, and measure outcomes - the frameworks behind the impact.</p>
+
+    <div class="case-grid fade-in">
+
+      <div class="case-card">
+        <div class="case-card-header">
+          <div class="case-badge">Process Transformation · ZeroFox</div>
+          <div class="case-card-title">Unifying Two Daily Intelligence Briefs Into One Scalable Deliverable</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-problem-label">The Problem</div>
+          <p class="case-problem">A single team was producing both the Cyber Intelligence Daily Brief and the Physical Security Intelligence Daily Brief, creating duplication, inconsistency, and consuming 2.5-3 hours of manual effort every day.</p>
+          <div class="case-outcome-row">
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">50-60h</div>
+              <div class="case-outcome-label">saved per month</div>
+            </div>
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">1 unified</div>
+              <div class="case-outcome-label">brief replacing two</div>
+            </div>
+          </div>
+          <div class="case-approach"><strong>Approach:</strong> Audited existing workflows, identified redundant steps, redesigned the editorial framework, onboarded the team to the new process, and built quality standards ensuring the merged brief met the accuracy requirements of both audiences - all while maintaining daily delivery SLAs throughout the transition.</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header">
+          <div class="case-badge">Workflow Automation · Saks Off 5th</div>
+          <div class="case-card-title">RPA Integration to Eliminate a Daily Manual Bottleneck</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-problem-label">The Problem</div>
+          <p class="case-problem">The content team spent 1.5-2+ hours every morning manually downloading and prioritising items - a repetitive, error-prone task that delayed the start of actual editorial work each day.</p>
+          <div class="case-outcome-row">
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">250+h</div>
+              <div class="case-outcome-label">saved annually</div>
+            </div>
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">&lt; 30 min</div>
+              <div class="case-outcome-label">from 2+ hours daily</div>
+            </div>
+          </div>
+          <div class="case-approach"><strong>Approach:</strong> Mapped the end-to-end manual workflow, identified automation opportunities, partnered with the RPA team to define requirements, coordinated testing and rollout, and trained the content team on the new process with zero disruption to daily throughput during the transition.</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header">
+          <div class="case-badge">Content Strategy · Saks Off 5th</div>
+          <div class="case-card-title">Product Copy Optimisation That Moved E-Commerce Metrics</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-problem-label">The Problem</div>
+          <p class="case-problem">Product description quality varied significantly across categories and writers, resulting in inconsistent brand voice, low discoverability, and missed conversion opportunities on the Page Enrichment Project.</p>
+          <div class="case-outcome-row">
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">+2%</div>
+              <div class="case-outcome-label">add-to-cart rate lift</div>
+            </div>
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">Q Award</div>
+              <div class="case-outcome-label">Quarterly Team Award</div>
+            </div>
+          </div>
+          <div class="case-approach"><strong>Approach:</strong> Conducted a full content audit across product categories, identified high-impact gaps in keyword alignment and brand voice consistency, developed updated copy guidelines, ran writer training sessions, and tracked output quality through structured review cycles.</div>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-card-header">
+          <div class="case-badge">Vendor Operations · Saks Off 5th</div>
+          <div class="case-card-title">Vendor Template to Eliminate Item Rejection Rework Cycles</div>
+        </div>
+        <div class="case-card-body">
+          <div class="case-problem-label">The Problem</div>
+          <p class="case-problem">Item rejections due to missing or incorrect vendor data were causing rework cycles of 1-7 days per item, creating significant operational drag on time-to-live for product content across the platform.</p>
+          <div class="case-outcome-row">
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">1-7 days</div>
+              <div class="case-outcome-label">rework eliminated</div>
+            </div>
+            <div class="case-outcome-box">
+              <div class="case-outcome-num">Faster TTL</div>
+              <div class="case-outcome-label">product content live</div>
+            </div>
+          </div>
+          <div class="case-approach"><strong>Approach:</strong> Diagnosed root causes of item rejections, designed a structured vendor information template capturing all required data fields, coordinated rollout with the vendor management and item setup teams, and monitored rejection rates post-implementation to validate impact.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section class="section section-dark" id="work">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Work Samples</span>
+    </div>
+    <h2 class="section-title section-title-light">The writing itself</h2>
+    <p class="section-sub section-sub-light">Intelligence-grade content from ZeroFox. Click any card to read the sample.</p>
+
+    <div class="sample-grid fade-in">
+
+      <div class="sample-card" onclick="openModal('modal1')">
+        <div class="sample-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+        </div>
+        <div class="sample-type">Flash Report</div>
+        <div class="sample-title">Israel-Iran Cyber Threat Landscape</div>
+        <div class="sample-desc">Real-time intelligence brief tracking hacktivist escalation during active conflict, covering CNI targeting and post-ceasefire threat assessment.</div>
+        <div class="sample-read">Read sample <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+
+      <div class="sample-card" onclick="openModal('modal2')">
+        <div class="sample-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div class="sample-type">Intelligence Assessment</div>
+        <div class="sample-title">Super Bowl LIX Threat Assessment</div>
+        <div class="sample-desc">Pre-event security intelligence covering physical threats, fraud vectors, and threat actor targeting of a major public event.</div>
+        <div class="sample-read">Read sample <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+
+      <div class="sample-card" onclick="openModal('modal3')">
+        <div class="sample-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="sample-type">Cyber Intelligence Brief</div>
+        <div class="sample-title">CL0P Ransomware: Cleo Compromise Victims</div>
+        <div class="sample-desc">Analytical brief tracking the Cl0p group's publication timeline, victim data, and predicted escalation behaviour with MOVEit cross-reference.</div>
+        <div class="sample-read">Read sample <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+
+      <div class="sample-card" onclick="openModal('modal4')">
+        <div class="sample-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="sample-type">Election Security Report</div>
+        <div class="sample-title">Cyber Threats to the U.S. 2024 Election</div>
+        <div class="sample-desc">Executive-level assessment of cyber and geopolitical threats to US election infrastructure, covering APTs, hacktivist groups, and MDM vectors.</div>
+        <div class="sample-read">Read sample <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+
+      <div class="sample-card" onclick="openModal('modal5')">
+        <div class="sample-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="sample-type">Flash Report</div>
+        <div class="sample-title">Dark Storm DDoS: X (Twitter) Global Outage</div>
+        <div class="sample-desc">Rapid-response intelligence brief attributing the March 2025 X outage to the Dark Storm collective, with TTP analysis and threat actor motivation assessment.</div>
+        <div class="sample-read">Read sample <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+
+      <div class="sample-card" onclick="openModal('modal6')">
+        <div class="sample-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="sample-type">Daily Intelligence Brief</div>
+        <div class="sample-title">Daily Brief: Multi-Threat Edition</div>
+        <div class="sample-desc">Structured daily brief covering NoName057(16) DDoS campaigns, GoBrut credential-spraying, a 377,000-record data breach, and dark web intelligence.</div>
+        <div class="sample-read">Read sample <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal1" onclick="closeModalOutside(event, 'modal1')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge">Flash Report</div>
+        <div class="modal-title">Israel-Iran Cyber Threat Landscape</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal1')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Key Findings</div>
+        <div class="modal-text">
+          <ul>
+            <li>During the recent conflict between Israel and Iran, ZeroFox observed an uptick in the attack tempo from both Israel- and Iran-aligned cyber threat groups.</li>
+            <li>ZeroFox identified multiple examples of both pro-Israeli and pro-Iranian hacktivist collectives claiming to have targeted critical national infrastructure (CNI), which are very likely attempts to aid warfighting efforts.</li>
+            <li>ZeroFox observed mis-, dis-, and malinformation associated with the conflict being shared on social media platforms, likely both intentionally (to fuel specific narratives) and unintentionally.</li>
+            <li>Despite a ceasefire being announced on June 24, 2025, which resulted in the scaling down of conventional military action, adjacent offensive cyber activities are very likely to continue.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-note">This is an excerpt from a live ZeroFox Flash Report. The full report includes detailed threat actor profiles, TTP breakdowns, and client-specific recommendations.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal2" onclick="closeModalOutside(event, 'modal2')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge">Intelligence Assessment</div>
+        <div class="modal-title">ZeroFox Intelligence Assessment: Super Bowl LIX</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal2')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Executive Summary</div>
+        <div class="modal-text">
+          <p>Super Bowl LIX was scheduled to take place on February 9, 2025, at the Caesars Superdome in New Orleans, Louisiana. The Super Bowl kicked off at 6:30 PM (EST), with Fox broadcasting the game and streaming available via Fubo TV. International viewers could also access the game through Dazn and other streaming services. The halftime show featured Grammy-winning hip hop artist Kendrick Lamar.</p>
+          <p>New Orleans suffered a violent terrorist attack on New Year's Day, and the city was expected to have heightened security for attendees and visitors from February 5-9, 2025.</p>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Threat Assessment</div>
+        <div class="modal-text">
+          <p>Given the Super Bowl's global prominence, it was very likely that threat actors would exploit the event's popularity to conduct financial scams or attempt to steal personal information. Fans attending the game in person or watching remotely faced a range of fraudulent schemes:</p>
+          <ul>
+            <li>Ticketing scams and counterfeit merchandise</li>
+            <li>Phishing websites targeting fan traffic</li>
+            <li>Payment-related fraud and betting-related schemes</li>
+            <li>Accommodations fraud and transportation or parking scams</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-note">This is an excerpt from a live ZeroFox Intelligence Assessment. Full reports include sourced threat actor data, IOCs, and strategic recommendations for event security teams.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal3" onclick="closeModalOutside(event, 'modal3')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge">Cyber Intelligence Brief</div>
+        <div class="modal-title">Flash Report: CL0P Publishes Data of Cleo Compromise Victims</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal3')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Key Findings</div>
+        <div class="modal-text">
+          <ul>
+            <li>Between January 17 and 18, 2025, the ransomware group Cl0p published data allegedly belonging to three organisations targeted during the Q4 2024 compromise of Cleo secure managed file transfer (MFT) solutions.</li>
+            <li>Previously in December 2024, Cl0p added the obfuscated names of 66 alleged victim organisations to their leak site. The names were unveiled on January 14 and 15, 2025, along with a blog post threatening to publish their data on January 18, 2025.</li>
+            <li>There is a very likely chance that Cl0p will begin publishing data stolen from other named organisations in the coming weeks, beginning with those that Cl0p perceives to be impeding negotiations or unlikely intending to meet demands.</li>
+            <li>Cl0p also posted a seemingly-unrelated statement to their victim leaksite, alluding to the downloading of data belonging to organisations that use the MOVEit MFT solution via a vulnerability. The meaning and intent behind this message is unclear.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-note">This is an excerpt from a live ZeroFox Flash Report. Full reports include attribution analysis, victim organisation details, and remediation guidance for affected sectors.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal4" onclick="closeModalOutside(event, 'modal4')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge">Election Security Report</div>
+        <div class="modal-title">ZeroFox Assessment: Cyber Threats to the U.S. Elections</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal4')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Executive Summary</div>
+        <div class="modal-text">
+          <p>The cyber threats posing risks to the U.S. presidential election to be held on November 5, 2024, illustrate the increasing interconnectivity of the cyber and geopolitical domains. There is substantial variance in the types of threat actors that demonstrate a level of perceived investment in the future U.S. leader, American political stability, or Western nations' ability to maintain their democratic processes.</p>
+          <p>These threat actors are harnessing a more diverse arsenal than ever before, placing increasing strain on security teams to ensure the election remains transparent and trustworthy. Threat actors are using malicious tools to cause disruption or breach networks and steal data, either as part of an espionage campaign or in pursuit of financially or ideologically motivated objectives. Legitimate tools are also being leveraged, with threat actors using social media platforms and online forums as vehicles to deliver payloads of mis-, dis-, and malinformation (MDM).</p>
+          <p>In the coming weeks, it was very likely that the tempo and potency of cyber activity actively targeting or otherwise exploiting the election would increase. While this would likely culminate on November 5, malicious cyber activity would very likely continue for as long as associated elements remained sufficiently topical for use in malicious activities.</p>
+        </div>
+      </div>
+      <div class="modal-note">This assessment was produced in conjunction with ZeroFox's Intelligence Brief on Physical Threats to the U.S. Election. Full reports include actor profiles, infrastructure targeting analysis, and MDM campaign tracking.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal5" onclick="closeModalOutside(event, 'modal5')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge">Flash Report</div>
+        <div class="modal-title">Cyberattack Suspected in Worldwide X Outage</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal5')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Key Findings</div>
+        <div class="modal-text">
+          <ul>
+            <li>On March 10, 2025, social media platform X (formerly Twitter) experienced multiple service outages affecting a reported 1.6 million users worldwide and lasting several hours.</li>
+            <li>Several hours later, the "Dark Storm" threat collective posted on its Telegram channel, claiming to have conducted a distributed-denial-of-service (DDoS) attack which resulted in X being taken offline.</li>
+            <li>Ideologically motivated hackers, particularly pro-Russia hacktivist collectives, almost certainly view Elon Musk and his high-profile government appointment and assumed political allegiances as an acceptable and in-bounds target for disruptive cyberattacks.</li>
+            <li>There is a likely chance that Dark Storm is responsible for a DDoS attack targeting X infrastructure as claimed. Although the collective offered no evidence to support its involvement, there is a robust correlation between the chosen target, Dark Storm's publicly stated allegiances and motivations, and the historic tactics, techniques, and procedures (TTPs) of other pro-Russia, anti-Western hacktivist collectives.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-note">This is an excerpt from a live ZeroFox Flash Report. Full reports include infrastructure analysis, threat actor history, and recommended defensive posture guidance.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal6" onclick="closeModalOutside(event, 'modal6')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-badge">Daily Intelligence Brief</div>
+        <div class="modal-title">Daily Intelligence Brief: Multi-Threat Edition</div>
+      </div>
+      <button class="modal-close" onclick="closeModal('modal6')">&#x2715;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Brief Highlights</div>
+        <div class="modal-text">
+          <ul>
+            <li>NoName057(16)'s DDoSia Campaign Run by Volunteer Program</li>
+            <li>AI-Generated Server Configurations Fuel GoBrut Credential-Spraying Attacks</li>
+            <li>Gas Station Operator Data Breach Exposes 377,000 Records</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">NoName057(16) DDoSia Campaign</div>
+        <div class="modal-text">
+          <p>A recent report detailed the operations of Russian state-linked hacktivist group NoName057(16)'s distributed denial of service (DDoS) attacks, stating that it runs the attack campaigns as a "community operation" rather than a covert botnet. The hacktivist group's DDoS project, known as DDoSia, is operated via a volunteer model where participants receive the target list and technical settings from command-and-control infrastructure. Volunteers are assigned attack types based on the capabilities of their systems. It even operates an internal leaderboard providing incentives and gamifying the attack campaigns.</p>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Deep and Dark Web Intelligence</div>
+        <div class="modal-text">
+          <p>A threat actor named "kitcat" claimed to leak documents classified as confidential allegedly belonging to French intelligence agency Direction du Renseignement Militaire (DRM) on BreachForums. The document allegedly details French weapons sold to Saudi Arabia and the UAE, both involved in the conflict in Yemen. The threat actor is very likely politically inclined and resharing documents of geopolitical importance to gain attention and positive reputation on BreachForums.</p>
+        </div>
+      </div>
+      <div class="modal-note">This is an excerpt from a live ZeroFox Daily Intelligence Brief. Full briefs include complete incident breakdowns, analyst notes, vulnerability intelligence, and dark web monitoring summaries.</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPETENCIES -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Core Competencies</span>
+    </div>
+    <h2 class="section-title">What I bring<br>to the table</h2>
+    <p class="section-sub">Capabilities built across industries and refined through high-stakes, high-volume environments.</p>
+
+    <div class="comp-grid fade-in">
+      <div class="comp-card">
+        <span class="comp-num">01</span>
+        <div class="comp-title">Content &amp; Editorial Operations</div>
+        <ul class="comp-items">
+          <li>High-volume editorial management</li>
+          <li>Brand voice &amp; tone ownership</li>
+          <li>Quality assurance frameworks</li>
+          <li>Content audit &amp; gap analysis</li>
+          <li>Style guide development</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <span class="comp-num">02</span>
+        <div class="comp-title">Team Leadership &amp; Development</div>
+        <ul class="comp-items">
+          <li>Team building &amp; mentoring</li>
+          <li>Performance tracking &amp; KPIs</li>
+          <li>Cross-functional coordination</li>
+          <li>Process onboarding &amp; training</li>
+          <li>Capability development</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <span class="comp-num">03</span>
+        <div class="comp-title">Process Optimisation &amp; Automation</div>
+        <ul class="comp-items">
+          <li>Workflow redesign &amp; efficiency</li>
+          <li>RPA &amp; automation scoping</li>
+          <li>SOP documentation</li>
+          <li>Bottleneck identification</li>
+          <li>Change management</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <span class="comp-num">04</span>
+        <div class="comp-title">Stakeholder &amp; Vendor Management</div>
+        <ul class="comp-items">
+          <li>Client SLA management</li>
+          <li>Stakeholder communication</li>
+          <li>Vendor coordination</li>
+          <li>Cross-functional liaison</li>
+          <li>Escalation management</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <span class="comp-num">05</span>
+        <div class="comp-title">Strategic Communication</div>
+        <ul class="comp-items">
+          <li>Executive-level writing</li>
+          <li>Intelligence reporting</li>
+          <li>Internal communications</li>
+          <li>Content strategy &amp; planning</li>
+          <li>Narrative framing</li>
+        </ul>
+      </div>
+      <div class="comp-card">
+        <span class="comp-num">06</span>
+        <div class="comp-title">Tools &amp; Technical Skills</div>
+        <ul class="comp-items">
+          <li>Jira, Slack, Wagtail, Twilio SendGrid</li>
+          <li>OSINT &amp; Dark Web tools, Kibana</li>
+          <li>Power BI, MySQL, Tableau (learning)</li>
+          <li>AI tools: ChatGPT, Claude, Gemini</li>
+          <li>Microsoft Office Suite, PIM, Rich Client</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Awards &amp; Recognition</span>
+    </div>
+    <h2 class="section-title">Recognised by<br>multiple organisations</h2>
+    <p class="section-sub">Recognition that reflects consistency, impact, and going beyond the brief.</p>
+    <div class="awards-row fade-in">
+      <div class="award-card">
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="award-name">Pinnacle Performer</div>
+        <div class="award-org">ZeroFox · FY25 Q2 &amp; FY26 Q1</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div class="award-name">Kudos Award</div>
+        <div class="award-org">ZeroFox · Trust Value</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <div class="award-name">Beyond the Call of Duty</div>
+        <div class="award-org">Saks Off 5th</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <div class="award-name">Quarterly Team Award</div>
+        <div class="award-org">Saks Off 5th · Page Enrichment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="section-label">
+      <div class="section-label-line"></div>
+      <span>Get in Touch</span>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h2 class="section-title section-title-light">Let's talk about<br>what you're building</h2>
+        <p class="section-sub section-sub-light">Open to Content Operations, Editorial Management, and Program Management roles in Bangalore or remote, with global technology and consulting organisations.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value"><a href="mailto:ananya.choudhury1317@gmail.com">ananya.choudhury1317@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.11 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 16z"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Phone</div>
+              <div class="contact-item-value">+91-9840807841</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-value"><a href="https://linkedin.com/in/ananya-choudhury-140007129/" target="_blank">linkedin.com/in/ananya-choudhury-140007129</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Bangalore, India · Open to Remote &amp; Global</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="availability-box">
+        <div class="avail-status"><span class="avail-dot"></span>Open to opportunities</div>
+        <div class="avail-title">Available for<br>the right role</div>
+        <div class="avail-desc">Targeting Content Operations Lead, Editorial Manager, and Program Manager (Content) roles with global technology and professional services organisations. Open to on-site in Bangalore, hybrid, or fully remote.</div>
+        <a href="mailto:ananya.choudhury1317@gmail.com" class="btn-primary" style="display:inline-block">Send a Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Ananya Choudhury</div>
+  <div class="footer-copy">Portfolio 1 · Content Operations &amp; Editorial Leadership · 2026</div>
+</footer>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e, id) {
+    if (e.target === document.getElementById(id)) closeModal(id);
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
